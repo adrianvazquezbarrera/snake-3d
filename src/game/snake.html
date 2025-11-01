@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake 3D- Adrián Vázquez Barrera</title>
+    <link rel="stylesheet" href="../bootstrap/css/bootstrap.css" />
+    <link rel="stylesheet" href="../css/snake3d/general.css" />
+    <script src="../bootstrap/js/bootstrap.js"></script>
+  </head>
+
+  <body>
+    <div id="score" class="text-light">
+      <p>Score:</p>
+      <p id="score-points">0</p>
+    </div>
+
+    <section id="canvas"></section>
+
+    <section id="dpad">
+      <table>
+        <tr>
+          <td colspan="2" id="upkey">
+            <img
+              onclick="fireKey('ArrowUp')"
+              src="../images/snake3d/arrow.png"
+              alt="Up key"
+            />
+          </td>
+        </tr>
+
+        <tr>
+          <td id="leftkey">
+            <img
+              onclick="fireKey('ArrowLeft')"
+              src="../images/snake3d/arrow.png"
+              alt="Up key"
+            />
+          </td>
+
+          <td id="rightkey">
+            <img
+              onclick="fireKey('ArrowRight')"
+              src="../images/snake3d/arrow.png"
+              alt="Up key"
+            />
+          </td>
+        </tr>
+
+        <tr>
+          <td colspan="2" id="downkey">
+            <img
+              onclick="fireKey('ArrowDown')"
+              src="../images/snake3d/arrow.png"
+              alt="Up key"
+            />
+          </td>
+        </tr>
+      </table>
+    </section>
+
+    <section id="gameover" hidden="true">
+      <h1>Game Over</h1>
+      <div class="row">
+        <button
+          type="button"
+          class="col col-5 btn btn-secondary"
+          onclick="location.assign('..');"
+        >
+          <svg
+            width="1em"
+            fill="currentColor"
+            class="bi bi-arrow-bar-left"
+            viewBox="0 0 16 16"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M12.5 15a.5.5 0 0 1-.5-.5v-13a.5.5 0 0 1 1 0v13a.5.5 0 0 1-.5.5M10 8a.5.5 0 0 1-.5.5H3.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L3.707 7.5H9.5a.5.5 0 0 1 .5.5"
+            />
+          </svg>
+          Back to home
+        </button>
+        <button
+          type="button"
+          class="col col-4 btn btn-danger"
+          onclick="location.reload();"
+        >
+          Try again
+        </button>
+      </div>
+    </section>
+
+    <section>
+      <video
+        id="background"
+        width="1920"
+        height="1080"
+        loop
+        autoplay
+        muted
+        controls
+      >
+        <source src="../videos/snake3d/background.webm" type="video/webm" />
+        <source src="../videos/snake3d/background.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+    </section>
+
+    <script src="../lib/jquery-1.8.3.min.js"></script>
+    <script src="../lib/cuon-matrix.js "></script>
+    <script src="../lib/cuon-utils.js"></script>
+    <script src="../lib/three.min_r96.js"></script>
+    <script src="../lib/GLTFLoader.js"></script>
+    <script src="../lib/OrbitControls.js"></script>
+    <script src="../js/snake3d/SnakeConfig.js"></script>
+    <script src="../js/snake3d/SnakeModel.js"></script>
+    <script src="../js/snake3d/SnakeView.js"></script>
+    <script>
+      main();
+    </script>
+    <script>
+      backgroundMusic = new Audio("../music/backgroundmusic.ogg");
+
+      if (typeof backgroundMusic.loop == "boolean") {
+        backgroundMusic.loop = true;
+      } else {
+        backgroundMusic.addEventListener(
+          "ended",
+          function () {
+            this.currentTime = 0;
+            this.play();
+          },
+          false
+        );
+      }
+
+      backgroundMusic.play();
+    </script>
+  </body>
+</html>
